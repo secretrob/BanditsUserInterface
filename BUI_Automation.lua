@@ -684,7 +684,7 @@ function BUI.Automation_Init()
 		end
 	end
 
-	ZO_PreHook("ZO_Dialogs_ShowDialog",function(dialog)
+	SecurePostHook("ZO_Dialogs_ShowDialog",function(dialog)
 		if BUI.Vars.ConfirmLocked then
 			BUI.CallLater("ConfirmationDialog",10,function()
 				if ConfirmationDialog[dialog] then
